@@ -9,7 +9,7 @@
 </head>
 <body>
   <main class="page">
-    <header class="hero">
+    <header class="hero narrow">
       <span class="eyebrow">Caster &amp; Spectator Mod &middot; v1.1.0</span>
       <h1>Deadlock Hero Damage Indicator</h1>
       <p class="lead">
@@ -31,30 +31,30 @@
       </p>
     </header>
 
-    <section class="stage-wrap" aria-label="Visual Showcase">
+    <section class="stage-wrap" aria-label="Screenshots">
       <div class="stage">
-        <div class="stage-controls" role="tablist" aria-label="Showcase views">
-          <button type="button" class="chip active" role="tab" aria-selected="true"
+        <div class="stage-controls" id="stageControls" role="group" aria-label="Switch preview">
+          <button type="button" class="chip active" aria-pressed="true"
             data-src="assets/hero-teamfight-circle.gif"
             data-alt="Circle Ring highlighting opposing hero damage during a 6v6 Deadlock teamfight">
             Circle Ring
           </button>
-          <button type="button" class="chip" role="tab" aria-selected="false"
+          <button type="button" class="chip" aria-pressed="false"
             data-src="assets/hero-teamfight.gif"
             data-alt="Spectate Wedge highlighting opposing hero damage during a 6v6 Deadlock teamfight">
             Spectate Wedge
           </button>
-          <button type="button" class="chip" role="tab" aria-selected="false"
+          <button type="button" class="chip" aria-pressed="false"
             data-src="assets/before-after-top-bar.png"
             data-alt="Stock Deadlock spectator top bar compared with modded Hero Damage highlights">
             Before / After
           </button>
-          <button type="button" class="chip" role="tab" aria-selected="false"
+          <button type="button" class="chip" aria-pressed="false"
             data-src="assets/settings-modal.png"
             data-alt="In-game ESC menu Hero Damage Indicator Settings modal">
             ESC Settings
           </button>
-          <button type="button" class="chip" role="tab" aria-selected="false"
+          <button type="button" class="chip" aria-pressed="false"
             data-src="assets/helper-status-window.png"
             data-alt="hdi-helper Windows status window">
             Helper Window
@@ -64,24 +64,23 @@
       </div>
     </section>
 
-    <section class="specs" aria-label="Setup and Safety Details">
+    <section class="specs narrow" aria-label="Setup and Safety">
       <div class="spec-row">
-        <div class="spec-label">2-Step Install</div>
+        <div class="spec-label">Install</div>
         <div class="spec-val">
-          <p>
-            1. Add <code>hero_damage_indicator.vpk</code> in <strong>Deadlock Mod Manager &rarr; Mods Library &rarr; Add Local Mod</strong> and enable it.<br />
-            2. Double-click <code>hdi-helper-windows-x64.exe</code>, then open any live match from the <strong>Watch</strong> tab or any saved <code>.dem</code> replay.
-          </p>
+          <ol class="install-steps">
+            <li>Add <code>hero_damage_indicator.vpk</code> in <strong>Deadlock Mod Manager &rarr; Mods Library &rarr; Add Local Mod</strong> and enable it.</li>
+            <li>Run <code>hdi-helper-windows-x64.exe</code>, then open any live match from the <strong>Watch</strong> tab or any saved <code>.dem</code> replay.</li>
+          </ol>
         </div>
       </div>
 
       <div class="spec-row">
-        <div class="spec-label">In-Game Controls</div>
+        <div class="spec-label">In-Game Settings</div>
         <div class="spec-val">
           <p>
-            Press <code>ESC &rarr; Hero Damage Indicator Settings</code> in Hideout, Hero Testing, replay, or live spectate to switch between
-            <strong>Spectate Wedge</strong> and <strong>Circle Ring</strong>, pick any color via HSV wheel or hex code, and tune opacity, hold time,
-            fade duration, and minimum hero damage (<code>1&ndash;100 HP</code>).
+            Open <code>ESC &rarr; Hero Damage Indicator Settings</code> in Hideout, Hero Testing, replay, or live spectate to switch between
+            Circle Ring and Spectate Wedge, pick any color, and adjust opacity, hold/fade timing, and minimum damage (<code>1&ndash;100 HP</code>).
           </p>
           <img src="assets/layering-killstreak-lowhp.png" alt="Close-up of Spectate Wedge and Circle Ring layered behind hero portraits, kill streaks, and critical HP badges" loading="lazy" />
         </div>
@@ -91,12 +90,12 @@
         <div class="spec-label">Safety &amp; Privacy</div>
         <div class="spec-val">
           <p>
-            Zero memory reading, zero DLL injection, and inert in active gameplay. The mod mounts only inside <code>hud_spectate_bar.xml</code>
-            and talks to the helper strictly over local loopback (<code>127.0.0.1:18791</code>). Replay mode is 100% offline; live spectate uses
+            No memory reading or DLL injection, and inactive during live play. The mod only mounts inside <code>hud_spectate_bar.xml</code>
+            and talks to the helper over local loopback (<code>127.0.0.1:18791</code>). Replays stay offline; live spectate makes
             read-only HTTPS <code>GET</code> requests to <code>api.deadlock-api.com</code> and Valve's <code>steamcontent.com</code>.
           </p>
-          <p class="smartscreen-note">
-            Because the helper is an unsigned indie binary, Windows SmartScreen will show a one-time prompt. Verify the download against
+          <p class="note">
+            Since the helper isn't code-signed, Windows SmartScreen will show a one-time prompt. You can verify the download against
             <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>:
           </p>
           <pre><code>Get-FileHash .\hdi-helper-windows-x64.exe, .\hero_damage_indicator.vpk -Algorithm SHA256
@@ -105,13 +104,13 @@ Get-Content .\SHA256SUMS.txt</code></pre>
       </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer narrow">
       <p>
-        Deadlock Hero Damage Indicator &middot; Proprietary &mdash; All Rights Reserved
+        Deadlock Hero Damage Indicator &middot; Proprietary, All Rights Reserved
         (<a href="https://github.com/borellif/deadlock-hero-damage-indicator/blob/main/LICENSE">LICENSE</a>).
       </p>
       <p class="footer-sub">
-        Not affiliated with Valve Corporation. Replay &amp; broadcast protobuf decoding uses the MIT-licensed
+        Not affiliated with Valve Corporation. Replay &amp; broadcast decoding uses the MIT-licensed
         <a href="https://github.com/deadlock-api/deadlock-api">haste</a> crate by <code>deadlock-api</code>.
       </p>
     </footer>
@@ -120,18 +119,21 @@ Get-Content .\SHA256SUMS.txt</code></pre>
   <script>
     (function () {
       const img = document.getElementById("stageImg");
-      const chips = document.querySelectorAll(".chip");
-      chips.forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          chips.forEach(function (c) {
-            c.classList.remove("active");
-            c.setAttribute("aria-selected", "false");
-          });
-          chip.classList.add("active");
-          chip.setAttribute("aria-selected", "true");
-          img.src = chip.getAttribute("data-src");
-          img.alt = chip.getAttribute("data-alt");
-        });
+      const controls = document.getElementById("stageControls");
+      let active = controls.querySelector(".chip.active");
+
+      controls.addEventListener("click", function (event) {
+        const chip = event.target.closest(".chip");
+        if (!chip || chip === active) return;
+        if (active) {
+          active.classList.remove("active");
+          active.setAttribute("aria-pressed", "false");
+        }
+        chip.classList.add("active");
+        chip.setAttribute("aria-pressed", "true");
+        active = chip;
+        img.src = chip.dataset.src;
+        img.alt = chip.dataset.alt;
       });
     })();
   </script>
