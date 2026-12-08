@@ -1,0 +1,1110 @@
+<!doctype html>
+<!--
+  PROTOTYPE (throwaway): Four radically different structural UI variants for the
+  Deadlock Hero Damage Indicator showcase site, switchable via ?variant=A|B|C|D
+  and the floating bottom bar (or Left/Right arrow keys).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PROTOTYPE — Deadlock Hero Damage Indicator UI Variants</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    button { font-family: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* =====================================================================
+       FLOATING PROTOTYPE SWITCHER (visually distinct from every variant)
+       ===================================================================== */
+    .proto-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #111111;
+      color: #ffffff;
+      border: 2px solid #facc15;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .proto-bar button {
+      background: #27272a;
+      color: #ffffff;
+      border: 1px solid #52525b;
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .proto-bar button:hover {
+      background: #facc15;
+      color: #111111;
+      border-color: #facc15;
+    }
+    .proto-label {
+      min-width: 230px;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .proto-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      background: #facc15;
+      color: #111;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .proto-hint {
+      font-size: 11px;
+      color: #a1a1aa;
+      padding-left: 6px;
+      border-left: 1px solid #3f3f46;
+    }
+    @media (max-width: 640px) {
+      .proto-hint { display: none; }
+      .proto-label { min-width: 170px; font-size: 12px; }
+    }
+
+    /* =====================================================================
+       VARIANT A — Broadcast Control Room (Fixed Sidebar + Live Stage)
+       ===================================================================== */
+    .va-root {
+      min-height: 100vh;
+      background: #090b10;
+      color: #e6ecf5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+    .va-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: #0f131b;
+      border-right: 1px solid #1f2736;
+      padding: 24px 20px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .va-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .va-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff5a00;
+      box-shadow: 0 0 12px #ff5a00;
+      flex-shrink: 0;
+    }
+    .va-rail-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #93a1b8;
+    }
+    .va-dl-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .va-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .va-btn-primary { background: #ff5a00; color: #fff; }
+    .va-btn-primary:hover { background: #ff7326; }
+    .va-btn-ghost { background: #171d29; color: #e6ecf5; border: 1px solid #2b3549; }
+    .va-btn-ghost:hover { border-color: #ff5a00; }
+    .va-channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .va-channel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7a94;
+      margin: 0 0 6px;
+    }
+    .va-tab {
+      text-align: left;
+      background: transparent;
+      color: #a9b6cb;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 9px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .va-tab:hover { background: #151b26; color: #fff; }
+    .va-tab.active {
+      background: rgba(255, 90, 0, 0.14);
+      border-color: rgba(255, 90, 0, 0.45);
+      color: #ff9d66;
+      font-weight: 600;
+    }
+    .va-meta-box {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0b0e14;
+      border: 1px solid #1f2736;
+      font-size: 12px;
+      color: #8c9ab2;
+      line-height: 1.5;
+    }
+    .va-meta-box code { color: #e6ecf5; }
+    .va-stage {
+      padding: 28px 34px 100px;
+      max-width: 1120px;
+    }
+    .va-stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .va-stage-head h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .va-status-pills {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .va-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #141924;
+      border: 1px solid #263044;
+      color: #9fb0cc;
+    }
+    .va-pill.live { border-color: #16a34a; color: #4ade80; }
+    .va-monitor {
+      background: #0e121a;
+      border: 1px solid #232c3d;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .va-monitor-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #131823;
+      border-bottom: 1px solid #232c3d;
+      font-size: 12px;
+      color: #9fb0cc;
+    }
+    .va-monitor-body img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      background: #07090d;
+    }
+    .va-monitor-caption {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #a9b6cb;
+      border-top: 1px solid #232c3d;
+    }
+    .va-lower-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .va-panel {
+      background: #0f131b;
+      border: 1px solid #1f2736;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .va-panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ff8c4d;
+    }
+    .va-panel ol, .va-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #a9b6cb;
+      line-height: 1.65;
+    }
+    @media (max-width: 960px) {
+      .va-root { grid-template-columns: 1fr; }
+      .va-rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid #1f2736; }
+      .va-lower-split { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       VARIANT B — Deadlock Noir / Cursed Apple Editorial
+       ===================================================================== */
+    .vb-root {
+      min-height: 100vh;
+      background: #141210;
+      color: #f0e7d8;
+      font-family: Georgia, "Times New Roman", serif;
+      padding-bottom: 110px;
+    }
+    .vb-sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vb-top {
+      border-bottom: 1px solid #352c22;
+      padding: 18px 0;
+    }
+    .vb-wrap {
+      width: min(100% - 2.5rem, 1080px);
+      margin-inline: auto;
+    }
+    .vb-top-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .vb-kicker {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4a36a;
+    }
+    .vb-hero {
+      padding: 64px 0 42px;
+      border-bottom: 1px solid #2b241c;
+    }
+    .vb-hero h1 {
+      margin: 14px 0 18px;
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      line-height: 1.04;
+      font-weight: 400;
+      color: #f8f1e4;
+      max-width: 18ch;
+    }
+    .vb-hero-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .vb-hero p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.65;
+      color: #c2b5a2;
+    }
+    .vb-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .vb-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid #d4a36a;
+    }
+    .vb-btn-fill { background: #d45d1f; border-color: #d45d1f; color: #fffaf2; }
+    .vb-btn-fill:hover { background: #e86b2a; }
+    .vb-btn-line { color: #f0e7d8; background: transparent; }
+    .vb-btn-line:hover { background: rgba(212, 163, 106, 0.12); }
+    .vb-cinema {
+      position: relative;
+      border: 1px solid #3c3125;
+      background: #0c0a09;
+    }
+    .vb-cinema img { width: 100%; }
+    .vb-cinema-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #1b1713;
+      border-top: 1px solid #3c3125;
+      font-size: 13px;
+      color: #c2b5a2;
+    }
+    .vb-switch {
+      display: inline-flex;
+      gap: 8px;
+    }
+    .vb-switch button {
+      background: transparent;
+      color: #c2b5a2;
+      border: 1px solid #493c2e;
+      padding: 5px 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .vb-switch button.active {
+      background: #d4a36a;
+      color: #141210;
+      border-color: #d4a36a;
+      font-weight: 700;
+    }
+    .vb-chapter {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 46px 0;
+      border-bottom: 1px solid #2b241c;
+    }
+    .vb-chapter-num {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4a36a;
+      margin-bottom: 8px;
+    }
+    .vb-chapter h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .vb-chapter-body p {
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #c7bba9;
+    }
+    .vb-two-img {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .vb-fig {
+      margin: 0;
+      border: 1px solid #352c22;
+      background: #1a1612;
+    }
+    .vb-fig figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #b5a793;
+      border-top: 1px solid #352c22;
+    }
+    @media (max-width: 860px) {
+      .vb-hero-row, .vb-chapter, .vb-two-img { grid-template-columns: 1fr; }
+      .vb-cta-box { justify-content: flex-start; }
+    }
+
+    /* =====================================================================
+       VARIANT C — Tactical HUD / Spec Dossier (Dense Bento + Filmstrip)
+       ===================================================================== */
+    .vc-root {
+      min-height: 100vh;
+      background: #0a0d12;
+      color: #dbe4f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 22px 0 110px;
+    }
+    .vc-wrap {
+      width: min(100% - 2rem, 1180px);
+      margin-inline: auto;
+    }
+    .vc-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid #243042;
+      background: #0f151e;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .vc-bento {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .vc-box {
+      border: 1px solid #243042;
+      background: #0f151e;
+      padding: 16px;
+    }
+    .vc-box-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ff7a33;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .vc-h1 {
+      margin: 0 0 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 28px;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .vc-p {
+      margin: 0 0 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #93a4bc;
+    }
+    .vc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vc-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #ff5a00;
+    }
+    .vc-btn.fill { background: #ff5a00; color: #fff; }
+    .vc-btn.outline { background: transparent; color: #ff9c66; }
+    .vc-hash {
+      background: #080b10;
+      border: 1px solid #1e293b;
+      padding: 10px;
+      font-size: 11px;
+      color: #8fa3bf;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .vc-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .vc-node {
+      border: 1px solid #243042;
+      background: #0d121a;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .vc-node strong { display: block; color: #fff; margin-bottom: 4px; }
+    .vc-node span { color: #8fa3bf; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; }
+    .vc-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .vc-thumb {
+      border: 1px solid #243042;
+      background: #080b10;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+    }
+    .vc-thumb.active { border-color: #ff5a00; }
+    .vc-thumb img { width: 100%; height: 76px; object-fit: cover; }
+    .vc-thumb div { padding: 6px; font-size: 11px; color: #9fb0cc; }
+    @media (max-width: 900px) {
+      .vc-bento, .vc-flow { grid-template-columns: 1fr; }
+      .vc-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* =====================================================================
+       VARIANT D — Minimalist Cinema (Centered Single Column)
+       ===================================================================== */
+    .vd-root {
+      min-height: 100vh;
+      background: #0b0c0e;
+      color: #f4f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      padding: 64px 0 120px;
+    }
+    .vd-narrow {
+      width: min(100% - 2rem, 760px);
+      margin-inline: auto;
+      text-align: center;
+    }
+    .vd-wide {
+      width: min(100% - 2rem, 980px);
+      margin-inline: auto;
+    }
+    .vd-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      color: #ff8c4d;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .vd-narrow h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .vd-narrow p {
+      margin: 0 auto 28px;
+      max-width: 58ch;
+      color: #9ba3b0;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .vd-pill-cta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+    .vd-btn {
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .vd-btn.primary { background: #ffffff; color: #0b0c0e; }
+    .vd-btn.primary:hover { background: #e5e7eb; }
+    .vd-btn.secondary { background: #181a20; color: #f4f5f7; border: 1px solid #2c303a; }
+    .vd-btn.secondary:hover { border-color: #6b7280; }
+    .vd-stage {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #22252e;
+      background: #111318;
+      margin-bottom: 56px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .vd-stage-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      border-top: 1px solid #22252e;
+    }
+    .vd-chip {
+      border: 1px solid #2c303a;
+      background: transparent;
+      color: #9ba3b0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .vd-chip.active {
+      background: #ff5a00;
+      border-color: #ff5a00;
+      color: #fff;
+      font-weight: 600;
+    }
+    .vd-specs {
+      width: min(100% - 2rem, 760px);
+      margin: 0 auto;
+      text-align: left;
+    }
+    .vd-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-top: 1px solid #22252e;
+    }
+    .vd-row-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f4f5f7;
+    }
+    .vd-row-val {
+      font-size: 15px;
+      color: #9ba3b0;
+      line-height: 1.6;
+    }
+    .vd-row-val img {
+      margin-top: 14px;
+      border-radius: 10px;
+      border: 1px solid #22252e;
+    }
+    @media (max-width: 680px) {
+      .vd-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div class="proto-bar" role="region" aria-label="Prototype Variant Switcher">
+    <button type="button" id="protoPrev" aria-label="Previous variant">←</button>
+    <div class="proto-label" id="protoLabel"></div>
+    <button type="button" id="protoNext" aria-label="Next variant">→</button>
+    <span class="proto-hint">← / → keys</span>
+  </div>
+
+  <script>
+    (function () {
+      const DL_VPK = "https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hero_damage_indicator.vpk";
+      const DL_EXE = "https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hdi-helper-windows-x64.exe";
+      const DL_SUMS = "https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/SHA256SUMS.txt";
+
+      const MEDIA = [
+        { id: "wedge", label: "Teamfight (Wedge)", src: "assets/hero-teamfight.gif", caption: "Default Spectate Wedge highlighting opposing hero damage during a 6v6 fight." },
+        { id: "circle", label: "Teamfight (Circle)", src: "assets/hero-teamfight-circle.gif", caption: "Optional Circle Ring style, switchable live from Deadlock's Escape menu." },
+        { id: "before-after", label: "Before vs After", src: "assets/before-after-top-bar.png", caption: "Stock Deadlock top bar compared with modded spectator highlights." },
+        { id: "layering", label: "HUD Layering", src: "assets/layering-killstreak-lowhp.png", caption: "Sits behind hero faces, kill streak flames, critical HP badges, and soul counts." },
+        { id: "settings", label: "ESC Settings", src: "assets/settings-modal.png", caption: "In-game color wheel, hex input, shape toggle, opacity, hold/fade, and min damage." },
+        { id: "helper", label: "Helper Window", src: "assets/helper-status-window.png", caption: "Double-click Windows status window — no terminal or config required." }
+      ];
+
+      const VARIANTS = [
+        { key: "A", name: "Broadcast Control Room", render: renderVariantA },
+        { key: "B", name: "Deadlock Noir Editorial", render: renderVariantB },
+        { key: "C", name: "Tactical HUD Dossier", render: renderVariantC },
+        { key: "D", name: "Minimalist Cinema", render: renderVariantD }
+      ];
+
+      function renderVariantA() {
+        return `
+          <div class="va-root">
+            <aside class="va-rail">
+              <div class="va-brand"><span class="va-led"></span><span>Deadlock HDI · v1.1.0</span></div>
+              <p class="va-rail-desc">
+                Spectator-only portrait highlights for Valve's <em>Deadlock</em>. Fires only on opposing hero damage — troopers, creeps, and objectives never trigger it.
+              </p>
+              <div class="va-dl-stack">
+                <a class="va-btn va-btn-primary" href="${DL_VPK}">Download Mod (.vpk)</a>
+                <a class="va-btn va-btn-ghost" href="${DL_EXE}">Download Helper (.exe)</a>
+              </div>
+              <div class="va-channel-list">
+                <p class="va-channel-title">Inspect Captures</p>
+                ${MEDIA.map((m, i) => `
+                  <button type="button" class="va-tab ${i === 0 ? "active" : ""}" data-va-idx="${i}">
+                    <span>${m.label}</span>
+                    <span>0${i + 1}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="va-meta-box">
+                <strong>VAC-Safe Loopback</strong><br/>
+                No memory reading. No DLL injection.<br/>
+                Bridge: <code>127.0.0.1:18791</code><br/>
+                <a href="${DL_SUMS}" style="color:#ff8c4d">Verify SHA256SUMS.txt</a>
+              </div>
+            </aside>
+
+            <main class="va-stage">
+              <div class="va-stage-head">
+                <div>
+                  <h1>Spectator Broadcast Monitor</h1>
+                </div>
+                <div class="va-status-pills">
+                  <span class="va-pill live">● Spectator &amp; Replay Only</span>
+                  <span class="va-pill">12-Slot Top Bar</span>
+                  <span class="va-pill">ESC Settings</span>
+                </div>
+              </div>
+
+              <div class="va-monitor">
+                <div class="va-monitor-bar">
+                  <span id="vaMonTitle">FEED 01 — ${MEDIA[0].label}</span>
+                  <span>127.0.0.1:18791 · 1–100 HP threshold</span>
+                </div>
+                <div class="va-monitor-body">
+                  <img id="vaMonImg" src="${MEDIA[0].src}" alt="${MEDIA[0].label}" />
+                </div>
+                <div id="vaMonCap" class="va-monitor-caption">${MEDIA[0].caption}</div>
+              </div>
+
+              <div class="va-lower-split">
+                <section class="va-panel">
+                  <h3>2-Step Quick Start</h3>
+                  <ol>
+                    <li>Import <code>hero_damage_indicator.vpk</code> in <strong>Deadlock Mod Manager → Add Local Mod</strong> and enable it.</li>
+                    <li>Run <code>hdi-helper-windows-x64.exe</code> (waits on <code>127.0.0.1:18791</code>).</li>
+                    <li>Open any Watch-tab live match or saved <code>.dem</code> replay.</li>
+                    <li>Press <code>ESC → Hero Damage Indicator Settings</code> to tune color, shape, and timers.</li>
+                  </ol>
+                </section>
+                <section class="va-panel">
+                  <h3>Network &amp; Safety</h3>
+                  <ul>
+                    <li><strong>Replay mode:</strong> 100% offline — reads only local <code>.dem</code> files.</li>
+                    <li><strong>Live spectate:</strong> Read-only HTTPS GET to <code>api.deadlock-api.com</code> &amp; Valve <code>steamcontent.com</code>.</li>
+                    <li><strong>Active play:</strong> Completely inert outside spectator/replay HUD classes.</li>
+                  </ul>
+                </section>
+              </div>
+            </main>
+          </div>
+        `;
+      }
+
+      function bindVariantA() {
+        const tabs = document.querySelectorAll("[data-va-idx]");
+        const img = document.getElementById("vaMonImg");
+        const title = document.getElementById("vaMonTitle");
+        const cap = document.getElementById("vaMonCap");
+        tabs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-va-idx"));
+            const m = MEDIA[idx];
+            tabs.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            img.src = m.src;
+            img.alt = m.label;
+            title.textContent = `FEED 0${idx + 1} — ${m.label}`;
+            cap.textContent = m.caption;
+          });
+        });
+      }
+
+      function renderVariantB() {
+        return `
+          <div class="vb-root">
+            <header class="vb-top vb-sans">
+              <div class="vb-wrap vb-top-inner">
+                <span class="vb-kicker">Deadlock · Spectator &amp; Caster Edition · v1.1.0</span>
+                <span style="font-size:12px;color:#9b8e7b">VAC-Safe · Loopback Only</span>
+              </div>
+            </header>
+
+            <section class="vb-hero">
+              <div class="vb-wrap">
+                <div class="vb-kicker vb-sans">Hero Damage Portrait Indicator</div>
+                <h1>Read the entire map from twelve portraits.</h1>
+                <div class="vb-hero-row">
+                  <p>
+                    Health bars drop constantly to troopers and objectives. This spectator-only mod lights up top-bar portraits
+                    strictly when a hero takes real damage from an opposing hero — so casters catch every skirmish the second it starts.
+                  </p>
+                  <div class="vb-cta-box vb-sans">
+                    <a class="vb-btn vb-btn-fill" href="${DL_VPK}">Mod (.vpk)</a>
+                    <a class="vb-btn vb-btn-line" href="${DL_EXE}">Helper (.exe)</a>
+                  </div>
+                </div>
+
+                <div class="vb-cinema">
+                  <img id="vbHeroImg" src="assets/hero-teamfight.gif" alt="6v6 Deadlock teamfight with Hero Damage highlights" />
+                  <div class="vb-cinema-bar vb-sans">
+                    <span id="vbHeroCap">Default Spectate Wedge layered behind hero faces during a 6v6 fight.</span>
+                    <div class="vb-switch">
+                      <button type="button" class="active" data-vb-src="assets/hero-teamfight.gif" data-vb-cap="Default Spectate Wedge layered behind hero faces during a 6v6 fight.">Wedge</button>
+                      <button type="button" data-vb-src="assets/hero-teamfight-circle.gif" data-vb-cap="Optional Circle Ring style, toggled live from Deadlock's Escape menu.">Circle</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="vb-wrap">
+              <section class="vb-chapter">
+                <div>
+                  <div class="vb-chapter-num vb-sans">01 / Signal vs Noise</div>
+                  <h2>Zero clutter. Zero false alarms.</h2>
+                </div>
+                <div class="vb-chapter-body">
+                  <p>
+                    By decoding Valve's spectator replay and SourceTV stream, the companion helper filters out troopers, jungle creeps,
+                    objectives, self-damage, and teammates. What reaches the HUD is pure hero-vs-hero damage.
+                  </p>
+                  <figure class="vb-fig">
+                    <img src="assets/before-after-top-bar.png" alt="Before and after top bar comparison" />
+                    <figcaption class="vb-sans">Stock spectator bar vs. modded top bar during active hero damage.</figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="vb-chapter">
+                <div>
+                  <div class="vb-chapter-num vb-sans">02 / In-Game Craft</div>
+                  <h2>Tuned inside Deadlock.</h2>
+                </div>
+                <div class="vb-chapter-body">
+                  <p>
+                    Press <code>ESC</code> in Hideout, Hero Testing, replay, or live spectate to open the built-in settings modal.
+                    Pick any color on the HSV wheel, toggle Wedge or Circle, and adjust opacity, hold time, fade duration, and minimum HP threshold.
+                  </p>
+                  <div class="vb-two-img">
+                    <figure class="vb-fig">
+                      <img src="assets/settings-modal.png" alt="In-game settings modal" />
+                      <figcaption class="vb-sans">Live preview, HSV wheel, hex input, and sliders.</figcaption>
+                    </figure>
+                    <figure class="vb-fig">
+                      <img src="assets/layering-killstreak-lowhp.png" alt="HUD layering close-up" />
+                      <figcaption class="vb-sans">Respects kill streak flames, critical HP, and soul counts.</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </section>
+
+              <section class="vb-chapter" style="border-bottom:0">
+                <div>
+                  <div class="vb-chapter-num vb-sans">03 / Install &amp; Trust</div>
+                  <h2>Two files. No memory hooks.</h2>
+                </div>
+                <div class="vb-chapter-body vb-sans">
+                  <p>
+                    1. Add <code>hero_damage_indicator.vpk</code> in Deadlock Mod Manager and enable it.<br/>
+                    2. Double-click <code>hdi-helper-windows-x64.exe</code> — it binds strictly to <code>127.0.0.1:18791</code>.<br/>
+                    Verify downloads anytime with <a href="${DL_SUMS}" style="color:#d4a36a">SHA256SUMS.txt</a>.
+                  </p>
+                </div>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindVariantB() {
+        const btns = document.querySelectorAll("[data-vb-src]");
+        const img = document.getElementById("vbHeroImg");
+        const cap = document.getElementById("vbHeroCap");
+        btns.forEach((b) => {
+          b.addEventListener("click", () => {
+            btns.forEach((x) => x.classList.remove("active"));
+            b.classList.add("active");
+            img.src = b.getAttribute("data-vb-src");
+            cap.textContent = b.getAttribute("data-vb-cap");
+          });
+        });
+      }
+
+      function renderVariantC() {
+        return `
+          <div class="vc-root">
+            <div class="vc-wrap">
+              <div class="vc-topbar">
+                <span><strong>HDI // DEADLOCK SPECTATOR MOD</strong> · v1.1.0</span>
+                <span>SURFACE: hud_spectate_bar.xml · BRIDGE: 127.0.0.1:18791 · VAC-SAFE</span>
+              </div>
+
+              <div class="vc-bento">
+                <div class="vc-box">
+                  <div class="vc-box-title">
+                    <span id="vcViewLabel">LIVE CAPTURE // ${MEDIA[0].label}</span>
+                    <span>CLICK THUMBNAIL BELOW TO INSPECT</span>
+                  </div>
+                  <img id="vcMainImg" src="${MEDIA[0].src}" alt="${MEDIA[0].label}" style="width:100%;max-height:420px;object-fit:contain;background:#05070a" />
+                  <div class="vc-strip">
+                    ${MEDIA.slice(0, 5).map((m, i) => `
+                      <button type="button" class="vc-thumb ${i === 0 ? "active" : ""}" data-vc-idx="${i}">
+                        <img src="${m.src}" alt="${m.label}" />
+                        <div>${m.label}</div>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="vc-box" style="display:flex;flex-direction:column;justify-content:space-between">
+                  <div>
+                    <div class="vc-box-title"><span>RELEASE BUNDLE</span><span>WINDOWS x64</span></div>
+                    <h1 class="vc-h1">Hero Damage Portrait Indicator</h1>
+                    <p class="vc-p">
+                      Highlights top-bar hero portraits strictly on opposing hero damage (1–100 HP configurable).
+                      Zero memory reading, zero DLL injection, inert in active gameplay.
+                    </p>
+                    <div class="vc-actions">
+                      <a class="vc-btn fill" href="${DL_VPK}">GET .VPK (79 KB)</a>
+                      <a class="vc-btn outline" href="${DL_EXE}">GET .EXE (5.5 MB)</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="vc-box-title"><span>INSTALL &amp; VERIFY</span><a href="${DL_SUMS}" style="color:#ff9c66">SHA256SUMS.txt</a></div>
+                    <div class="vc-hash">
+1. Deadlock Mod Manager → Add Local Mod → hero_damage_indicator.vpk<br/>
+2. Run hdi-helper-windows-x64.exe → Open Watch tab or .dem replay<br/>
+3. ESC → Hero Damage Indicator Settings (color/shape/timers)<br/><br/>
+$ Get-FileHash .\hdi-helper-windows-x64.exe, .\hero_damage_indicator.vpk -Algorithm SHA256
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vc-flow">
+                <div class="vc-node"><strong>1. MATCH SOURCE</strong><span>Local .dem (offline) or Valve SourceTV broadcast (read-only GET).</span></div>
+                <div class="vc-node"><strong>2. DAMAGE DECODER</strong><span>Filters opposing hero HP/shield damage, summons &amp; deferred dmg.</span></div>
+                <div class="vc-node"><strong>3. LOOPBACK BRIDGE</strong><span>127.0.0.1:18791 HTTP PNG signal for 12 top-bar slots. No LAN exposure.</span></div>
+                <div class="vc-node"><strong>4. PANORAMA OVERLAY</strong><span>Mounts only in hud_spectate_bar.xml. Wedge or Circle behind portraits.</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindVariantC() {
+        const thumbs = document.querySelectorAll("[data-vc-idx]");
+        const img = document.getElementById("vcMainImg");
+        const label = document.getElementById("vcViewLabel");
+        thumbs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const m = MEDIA[Number(btn.getAttribute("data-vc-idx"))];
+            thumbs.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            img.src = m.src;
+            img.alt = m.label;
+            label.textContent = "LIVE CAPTURE // " + m.label;
+          });
+        });
+      }
+
+      function renderVariantD() {
+        return `
+          <div class="vd-root">
+            <div class="vd-narrow">
+              <span class="vd-eyebrow">Deadlock Spectator &amp; Replay Mod · v1.1.0</span>
+              <h1>See hero damage on the top bar, nothing else.</h1>
+              <p>
+                A VAC-safe spectator mod for Valve's <em>Deadlock</em>. Highlights top-bar portraits only when an opposing hero deals damage,
+                with live ESC-menu customization and zero memory reading.
+              </p>
+              <div class="vd-pill-cta">
+                <a class="vd-btn primary" href="${DL_VPK}">Download Mod (.vpk)</a>
+                <a class="vd-btn secondary" href="${DL_EXE}">Download Helper (.exe)</a>
+              </div>
+            </div>
+
+            <div class="vd-wide">
+              <div class="vd-stage">
+                <img id="vdImg" src="assets/hero-teamfight.gif" alt="Hero Damage Indicator showcase" style="width:100%" />
+                <div class="vd-stage-controls">
+                  <button type="button" class="vd-chip active" data-vd-src="assets/hero-teamfight.gif">Spectate Wedge</button>
+                  <button type="button" class="vd-chip" data-vd-src="assets/hero-teamfight-circle.gif">Circle Ring</button>
+                  <button type="button" class="vd-chip" data-vd-src="assets/before-after-top-bar.png">Before / After</button>
+                  <button type="button" class="vd-chip" data-vd-src="assets/settings-modal.png">ESC Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vd-specs">
+              <div class="vd-row">
+                <div class="vd-row-label">2-Step Install</div>
+                <div class="vd-row-val">
+                  Add <code>hero_damage_indicator.vpk</code> in Deadlock Mod Manager, then double-click <code>hdi-helper-windows-x64.exe</code>.
+                  Open any Watch-tab match or saved <code>.dem</code> replay.
+                </div>
+              </div>
+              <div class="vd-row">
+                <div class="vd-row-label">In-Game Controls</div>
+                <div class="vd-row-val">
+                  Press <code>ESC → Hero Damage Indicator Settings</code> to switch between Spectate Wedge and Circle Ring, pick any color,
+                  and tune opacity, hold time, fade time, and minimum damage (1–100 HP).
+                  <img src="assets/layering-killstreak-lowhp.png" alt="HUD layering close-up" />
+                </div>
+              </div>
+              <div class="vd-row">
+                <div class="vd-row-label">Safety &amp; Privacy</div>
+                <div class="vd-row-val">
+                  Zero memory reading, zero DLL injection, inert in live play. Local bridge runs on <code>127.0.0.1:18791</code> only.
+                  Verify releases with <a href="${DL_SUMS}" style="color:#ff8c4d">SHA256SUMS.txt</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindVariantD() {
+        const chips = document.querySelectorAll("[data-vd-src]");
+        const img = document.getElementById("vdImg");
+        chips.forEach((c) => {
+          c.addEventListener("click", () => {
+            chips.forEach((x) => x.classList.remove("active"));
+            c.classList.add("active");
+            img.src = c.getAttribute("data-vd-src");
+          });
+        });
+      }
+
+      const BINDERS = { A: bindVariantA, B: bindVariantB, C: bindVariantC, D: bindVariantD };
+
+      function getVariantIndex() {
+        const param = new URLSearchParams(window.location.search).get("variant");
+        const idx = VARIANTS.findIndex((v) => v.key.toLowerCase() === String(param || "").toLowerCase());
+        return idx >= 0 ? idx : 0;
+      }
+
+      let currentIdx = getVariantIndex();
+
+      function renderCurrent(pushUrl) {
+        const v = VARIANTS[currentIdx];
+        document.getElementById("app").innerHTML = v.render();
+        document.getElementById("protoLabel").innerHTML =
+          `<span class="proto-tag">PROTO</span>${v.key} (${v.name})`;
+        if (BINDERS[v.key]) BINDERS[v.key]();
+        if (pushUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("variant", v.key);
+          window.history.replaceState({}, "", url.toString());
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function step(delta) {
+        currentIdx = (currentIdx + delta + VARIANTS.length) % VARIANTS.length;
+        renderCurrent(true);
+      }
+
+      document.getElementById("protoPrev").addEventListener("click", () => step(-1));
+      document.getElementById("protoNext").addEventListener("click", () => step(1));
+
+      window.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || (e.target && e.target.isContentEditable)) return;
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      });
+
+      renderCurrent(false);
+    })();
+  </script>
+</body>
+</html>
