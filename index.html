@@ -33,17 +33,16 @@
 
     <section class="stage-wrap" aria-label="Visual Showcase">
       <div class="stage">
-        <img id="stageImg" src="assets/hero-teamfight.gif" alt="Hero Damage Indicator highlighting top-bar hero portraits during a 6v6 Deadlock teamfight" />
         <div class="stage-controls" role="tablist" aria-label="Showcase views">
           <button type="button" class="chip active" role="tab" aria-selected="true"
+            data-src="assets/hero-teamfight-circle.gif"
+            data-alt="Circle Ring highlighting opposing hero damage during a 6v6 Deadlock teamfight">
+            Circle Ring
+          </button>
+          <button type="button" class="chip" role="tab" aria-selected="false"
             data-src="assets/hero-teamfight.gif"
             data-alt="Spectate Wedge highlighting opposing hero damage during a 6v6 Deadlock teamfight">
             Spectate Wedge
-          </button>
-          <button type="button" class="chip" role="tab" aria-selected="false"
-            data-src="assets/hero-teamfight-circle.gif"
-            data-alt="Optional Circle Ring style during a 6v6 Deadlock teamfight">
-            Circle Ring
           </button>
           <button type="button" class="chip" role="tab" aria-selected="false"
             data-src="assets/before-after-top-bar.png"
@@ -61,6 +60,7 @@
             Helper Window
           </button>
         </div>
+        <img id="stageImg" src="assets/hero-teamfight-circle.gif" alt="Circle Ring highlighting opposing hero damage during a 6v6 Deadlock teamfight" />
       </div>
     </section>
 
