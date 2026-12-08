@@ -3,256 +3,134 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Deadlock Hero Damage Indicator — Spectator &amp; Caster Mod</title>
-  <meta name="description" content="A VAC-safe, spectator-only mod for Valve's Deadlock that highlights top-bar hero portraits whenever a hero takes damage from an opposing hero." />
+  <title>Deadlock Hero Damage Indicator</title>
+  <meta name="description" content="A VAC-safe caster/spectator mod for Deadlock. Highlights top-bar portraits only when an opposing hero deals damage, with live ESC-menu customization." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Deadlock Hero Damage Indicator</span>
-      </a>
-      <nav class="nav">
-        <a href="#showcase">Showcase</a>
-        <a href="#quickstart">Quick Start</a>
-        <a href="#safety">Safety &amp; Privacy</a>
-        <a class="nav-cta" href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest">Download v1.1.0</a>
-      </nav>
-    </div>
-  </header>
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">Caster &amp; Spectator Mod &middot; v1.1.0</span>
+      <h1>Deadlock Hero Damage Indicator</h1>
+      <p class="lead">
+        A VAC-safe caster/spectator mod for Deadlock. Highlights top-bar portraits only when an opposing hero deals damage, with live ESC-menu customization.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hero_damage_indicator.vpk">
+          Download Mod (.vpk)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hdi-helper-windows-x64.exe">
+          Download Helper (.exe)
+        </a>
+      </div>
+      <p class="cta-meta">
+        Both files are required &middot;
+        <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        &middot;
+        <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases">All Releases</a>
+      </p>
+    </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="badges">
-            <span class="badge badge-accent">Spectator &amp; Replay Only</span>
-            <span class="badge">VAC-Safe</span>
-            <span class="badge">v1.1.0</span>
-          </div>
-          <h1>Spot real hero fights on the top bar instantly.</h1>
-          <p class="lead">
-            In 6v6 <em>Deadlock</em> matches, top-bar health bars constantly tick down from lane troopers, creeps, and objectives.
-            This mod highlights top-bar hero portraits only when a hero takes damage from an opposing hero, so spectators and casters never miss a fight.
+    <section class="stage-wrap" aria-label="Visual Showcase">
+      <div class="stage">
+        <img id="stageImg" src="assets/hero-teamfight.gif" alt="Hero Damage Indicator highlighting top-bar hero portraits during a 6v6 Deadlock teamfight" />
+        <div class="stage-controls" role="tablist" aria-label="Showcase views">
+          <button type="button" class="chip active" role="tab" aria-selected="true"
+            data-src="assets/hero-teamfight.gif"
+            data-alt="Spectate Wedge highlighting opposing hero damage during a 6v6 Deadlock teamfight">
+            Spectate Wedge
+          </button>
+          <button type="button" class="chip" role="tab" aria-selected="false"
+            data-src="assets/hero-teamfight-circle.gif"
+            data-alt="Optional Circle Ring style during a 6v6 Deadlock teamfight">
+            Circle Ring
+          </button>
+          <button type="button" class="chip" role="tab" aria-selected="false"
+            data-src="assets/before-after-top-bar.png"
+            data-alt="Stock Deadlock spectator top bar compared with modded Hero Damage highlights">
+            Before / After
+          </button>
+          <button type="button" class="chip" role="tab" aria-selected="false"
+            data-src="assets/settings-modal.png"
+            data-alt="In-game ESC menu Hero Damage Indicator Settings modal">
+            ESC Settings
+          </button>
+          <button type="button" class="chip" role="tab" aria-selected="false"
+            data-src="assets/helper-status-window.png"
+            data-alt="hdi-helper Windows status window">
+            Helper Window
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs" aria-label="Setup and Safety Details">
+      <div class="spec-row">
+        <div class="spec-label">2-Step Install</div>
+        <div class="spec-val">
+          <p>
+            1. Add <code>hero_damage_indicator.vpk</code> in <strong>Deadlock Mod Manager &rarr; Mods Library &rarr; Add Local Mod</strong> and enable it.<br />
+            2. Double-click <code>hdi-helper-windows-x64.exe</code>, then open any live match from the <strong>Watch</strong> tab or any saved <code>.dem</code> replay.
           </p>
-          <div class="download-row">
-            <a class="btn btn-primary" href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hero_damage_indicator.vpk">
-              Download Mod (.vpk)
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hdi-helper-windows-x64.exe">
-              Download Helper (.exe)
-            </a>
-          </div>
-          <p class="download-meta">
-            Both files are required. Verify hashes with
-            <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-            or browse <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases">all releases</a>.
+        </div>
+      </div>
+
+      <div class="spec-row">
+        <div class="spec-label">In-Game Controls</div>
+        <div class="spec-val">
+          <p>
+            Press <code>ESC &rarr; Hero Damage Indicator Settings</code> in Hideout, Hero Testing, replay, or live spectate to switch between
+            <strong>Spectate Wedge</strong> and <strong>Circle Ring</strong>, pick any color via HSV wheel or hex code, and tune opacity, hold time,
+            fade duration, and minimum hero damage (<code>1&ndash;100 HP</code>).
           </p>
-        </div>
-
-        <div class="hero-media card">
-          <div class="media-toolbar">
-            <span class="media-label">6v6 Teamfight Capture</span>
-            <div class="style-toggle" role="group" aria-label="Highlight style preview">
-              <button type="button" class="toggle-btn is-active" data-src="assets/hero-teamfight.gif" data-caption="Default Spectate Wedge style during a 6v6 teamfight.">
-                Spectate Wedge
-              </button>
-              <button type="button" class="toggle-btn" data-src="assets/hero-teamfight-circle.gif" data-caption="Optional Circle Ring style, switchable live from the ESC menu.">
-                Circle Ring
-              </button>
-            </div>
-          </div>
-          <img id="heroClip" src="assets/hero-teamfight.gif" alt="Hero Damage Indicator highlighting top-bar hero portraits during a 6v6 Deadlock teamfight" />
-          <p id="heroCaption" class="media-caption">Default Spectate Wedge style during a 6v6 teamfight.</p>
+          <img src="assets/layering-killstreak-lowhp.png" alt="Close-up of Spectate Wedge and Circle Ring layered behind hero portraits, kill streaks, and critical HP badges" loading="lazy" />
         </div>
       </div>
-    </section>
 
-    <section class="features">
-      <div class="container">
-        <div class="feature-grid">
-          <article class="card feature-card">
-            <h3>Hero Damage Only</h3>
-            <p>
-              Triggers on opposing hero damage (HP or shield, configurable <code>1–100 HP</code>), hero-owned summons/turrets, and deferred damage.
-              Troopers, jungle creeps, objectives, teammates, and self-damage are ignored.
-            </p>
-          </article>
-          <article class="card feature-card">
-            <h3>Layered Behind the Portrait</h3>
-            <p>
-              The translucent Spectate Wedge (default) or Circle Ring sits behind hero faces and health bars, keeping kill streak particles,
-              low-HP badges, and soul counts readable.
-            </p>
-          </article>
-          <article class="card feature-card">
-            <h3>In-Game ESC Menu Settings</h3>
-            <p>
-              Open <strong>Hero Damage Indicator Settings</strong> from Deadlock's Escape menu to pick any color via HSV wheel or hex code,
-              switch shapes, and tune opacity, hold time, fade time, and minimum damage.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="showcase" class="section">
-      <div class="container">
-        <h2>Visual Showcase</h2>
-        <p class="section-sub">Captured in Deadlock spectator and replay playback.</p>
-
-        <figure class="card gallery-wide">
-          <img src="assets/before-after-top-bar.png" alt="Stock Deadlock spectator top bar compared with modded Hero Damage Portrait Highlights" loading="lazy" />
-          <figcaption>Stock Deadlock top bar vs. modded spectator top bar during active hero damage.</figcaption>
-        </figure>
-
-        <div class="gallery-grid">
-          <figure class="card gallery-item">
-            <img src="assets/layering-killstreak-lowhp.png" alt="Close-up of Spectate Wedge and Circle Ring layering with Kill Streak and Critical HP visuals" loading="lazy" />
-            <figcaption>Both Spectate Wedge and Circle Ring sit behind hero faces, kill streak flames, critical HP badges, and soul counts.</figcaption>
-          </figure>
-          <figure class="card gallery-item">
-            <img src="assets/helper-status-window.png" alt="hdi-helper Windows status window" loading="lazy" />
-            <figcaption>Compact Windows status window. Double-click <code>hdi-helper-windows-x64.exe</code> — no terminal or manual config needed.</figcaption>
-          </figure>
-          <figure class="card gallery-item">
-            <img src="assets/escape-menu-entry.png" alt="Hero Damage Indicator Settings entry in Deadlock's Escape Menu" loading="lazy" />
-            <figcaption>Press <code>ESC</code> in Hideout, Hero Testing, replay, or live spectate to open settings without leaving Deadlock.</figcaption>
-          </figure>
-          <figure class="card gallery-item">
-            <img src="assets/settings-modal.png" alt="Hero Damage Indicator Settings modal with Color Wheel, Hex input, style toggle, and timers" loading="lazy" />
-            <figcaption>Live preview, HSV color wheel + <code>#RRGGBB</code> hex input, shape toggle, opacity, hold/fade timers, and minimum damage slider.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="quickstart" class="section section-alt">
-      <div class="container">
-        <h2>2-Step Quick Start</h2>
-        <p class="section-sub">No terminal commands, no <code>gameinfo.gi</code> edits, and no OBS setup required.</p>
-
-        <div class="steps-grid">
-          <div class="card step-card">
-            <div class="step-num">Step 1</div>
-            <h3>Install the Mod (<code>hero_damage_indicator.vpk</code>)</h3>
-            <ol>
-              <li>Download <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hero_damage_indicator.vpk">hero_damage_indicator.vpk</a>.</li>
-              <li>Open <strong>Deadlock Mod Manager</strong> → <strong>Mods Library</strong> → <strong>Add Local Mod</strong>.</li>
-              <li>Select <code>hero_damage_indicator.vpk</code> and enable it.</li>
-            </ol>
-          </div>
-          <div class="card step-card">
-            <div class="step-num">Step 2</div>
-            <h3>Run the Helper (<code>hdi-helper-windows-x64.exe</code>)</h3>
-            <ol>
-              <li>Download <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/hdi-helper-windows-x64.exe">hdi-helper-windows-x64.exe</a> and double-click it.</li>
-              <li>Wait for the status window to show <code>Waiting for Deadlock...</code>.</li>
-              <li>Launch Deadlock and open any live match from the <strong>Watch</strong> tab or any saved <code>.dem</code> replay.</li>
-              <li><em>Optional:</em> Press <code>ESC</code> → <strong>Hero Damage Indicator Settings</strong> to customize visuals.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="safety" class="section">
-      <div class="container">
-        <h2>Safety, Privacy &amp; Why There's a Companion <code>.exe</code></h2>
-        <p class="section-sub">
-          Deadlock's HUD engine (Panorama) does not expose raw combat-log damage events (who damaged whom) to UI scripts.
-          Instead of reading game memory or injecting a DLL, <code>hdi-helper-windows-x64.exe</code> decodes Valve's spectator replay/broadcast stream
-          and sends a yes/no signal for each of the 12 top-bar portraits over <code>127.0.0.1:18791</code>.
-        </p>
-
-        <div class="table-wrap card">
-          <table>
-            <thead>
-              <tr>
-                <th>Component / Mode</th>
-                <th>Destination</th>
-                <th>Direction</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Local Bridge</strong> (Helper ↔ HUD)</td>
-                <td><code>127.0.0.1:18791</code></td>
-                <td>Loopback only</td>
-                <td>Game clock, 12 hero names, dead bitmask, active highlight slots, and local settings. No LAN/internet exposure or Firewall prompt.</td>
-              </tr>
-              <tr>
-                <td><strong>Replay Mode</strong> (<code>.dem</code>)</td>
-                <td>None</td>
-                <td>Offline</td>
-                <td>Reads only your local <code>.dem</code> replay file from disk. Zero outbound network requests.</td>
-              </tr>
-              <tr>
-                <td><strong>Live Spectate</strong> (Watch tab)</td>
-                <td><code>api.deadlock-api.com</code> &amp; <code>steamcontent.com</code></td>
-                <td>Read-only HTTPS <code>GET</code></td>
-                <td>Looks up the public SourceTV broadcast URL and fetches the same public spectate stream Deadlock uses. No uploads or telemetry.</td>
-              </tr>
-              <tr>
-                <td><strong>Settings File</strong></td>
-                <td><code>hdi_settings.toml</code></td>
-                <td>Local disk</td>
-                <td>Saves your color, opacity, shape, hold/fade timers, and minimum damage next to the <code>.exe</code>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="safety-notes">
-          <div class="card note-card">
-            <h3>VAC-Safe &amp; Spectator-Only</h3>
-            <p>
-              No memory reading, no DLL injection, and no active-gameplay hooks. The mod mounts only inside <code>hud_spectate_bar.xml</code>
-              and gates polling behind Deadlock's spectator/replay HUD classes (<code>spec_mode</code>, <code>TeamSpectator</code>, <code>replay_playback</code>).
-              In active play matches it stays inert.
-            </p>
-          </div>
-          <div class="card note-card">
-            <h3>Windows SmartScreen &amp; Checksums</h3>
-            <p>
-              Because this is an unsigned indie binary without a paid EV code-signing certificate, Windows SmartScreen will show a one-time
-              <em>"Windows protected your PC"</em> prompt. Verify the SHA-256 hash against
-              <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> first:
-            </p>
-            <pre><code>Get-FileHash .\hdi-helper-windows-x64.exe, .\hero_damage_indicator.vpk -Algorithm SHA256
+      <div class="spec-row">
+        <div class="spec-label">Safety &amp; Privacy</div>
+        <div class="spec-val">
+          <p>
+            Zero memory reading, zero DLL injection, and inert in active gameplay. The mod mounts only inside <code>hud_spectate_bar.xml</code>
+            and talks to the helper strictly over local loopback (<code>127.0.0.1:18791</code>). Replay mode is 100% offline; live spectate uses
+            read-only HTTPS <code>GET</code> requests to <code>api.deadlock-api.com</code> and Valve's <code>steamcontent.com</code>.
+          </p>
+          <p class="smartscreen-note">
+            Because the helper is an unsigned indie binary, Windows SmartScreen will show a one-time prompt. Verify the download against
+            <a href="https://github.com/borellif/deadlock-hero-damage-indicator/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>:
+          </p>
+          <pre><code>Get-FileHash .\hdi-helper-windows-x64.exe, .\hero_damage_indicator.vpk -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt</code></pre>
-          </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+    <footer class="footer">
       <p>
-        Deadlock Hero Damage Indicator &middot; Proprietary — All Rights Reserved (<a href="https://github.com/borellif/deadlock-hero-damage-indicator/blob/main/LICENSE">LICENSE</a>).
+        Deadlock Hero Damage Indicator &middot; Proprietary &mdash; All Rights Reserved
+        (<a href="https://github.com/borellif/deadlock-hero-damage-indicator/blob/main/LICENSE">LICENSE</a>).
       </p>
       <p class="footer-sub">
         Not affiliated with Valve Corporation. Replay &amp; broadcast protobuf decoding uses the MIT-licensed
         <a href="https://github.com/deadlock-api/deadlock-api">haste</a> crate by <code>deadlock-api</code>.
       </p>
-    </div>
-  </footer>
+    </footer>
+  </main>
 
   <script>
     (function () {
-      const clip = document.getElementById("heroClip");
-      const caption = document.getElementById("heroCaption");
-      const buttons = document.querySelectorAll(".toggle-btn");
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          buttons.forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          clip.src = btn.getAttribute("data-src");
-          caption.textContent = btn.getAttribute("data-caption");
+      const img = document.getElementById("stageImg");
+      const chips = document.querySelectorAll(".chip");
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) {
+            c.classList.remove("active");
+            c.setAttribute("aria-selected", "false");
+          });
+          chip.classList.add("active");
+          chip.setAttribute("aria-selected", "true");
+          img.src = chip.getAttribute("data-src");
+          img.alt = chip.getAttribute("data-alt");
         });
       });
     })();
